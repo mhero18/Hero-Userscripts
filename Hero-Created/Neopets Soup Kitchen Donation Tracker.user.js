@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         Neopets Soup Kitchen Donation Tracker
-// @version      3.2
+// @version      3.3
 // @description  Tracks monthly Soup Kitchen donations, 14-day streak cycles, and autofills the last entered donation amount.
 // @author       Hero
 // @icon         https://images.neopets.com/items/foo_gmc_herohotdog.gif
@@ -33,7 +33,7 @@
     const STORAGE_KEY = "heroSoupKitchenDonationTracker";
     const AMOUNT_STORAGE_KEY = "heroSoupKitchenLastDonationAmount";
     const MIN_ITEM_PRIZE_AMOUNT = 25000;
-    const MIN_MONTHLY_AVATAR_AMOUNT = 15000000;
+    const MIN_MONTHLY_AVATAR_AMOUNT = 10_000_000;
     const TRACKER_ID = "hero-sk-donation-tracker";
     const STYLE_ID = "hero-sk-donation-tracker-styles";
     const AMOUNT_WARNING_ID = "hero-sk-amount-warning";
