@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         Neopets Training Schools Helper
-// @version      3.7
+// @version      3.9.1
 // @author       Hero
 // @description  Improves Neopets training schools: train, complete, cancel, and pay for courses with bulk actions.
 // @icon         https://images.neopets.com/items/foo_gmc_herohotdog.gif
@@ -416,6 +416,33 @@
         log("Reset all selections.");
     });
 
+    async function getTrainingFormToken(pageType, matchesForm) {
+        const response = await fetch(`?type=${pageType}`, { cache: "no-store" });
+        if (!response.ok) throw new Error(`Could not load the training ${pageType} page (HTTP ${response.status}).`);
+
+        const page = new DOMParser().parseFromString(await response.text(), "text/html");
+        const processPage = new URL(processUrl, url);
+        const form = [...page.forms].find(form => {
+            const action = new URL(form.getAttribute("action") || "", response.url);
+            return action.origin === processPage.origin && action.pathname === processPage.pathname && matchesForm(form);
+        });
+        const token = form?.elements.namedItem("ck")?.value;
+        if (!token) throw new Error(`Could not find the form token on the training ${pageType} page.`);
+        return token;
+    }
+
+    async function submitTrainingRequest(formData) {
+        const response = await fetch(processUrl, {
+            method: "POST",
+            body: formData,
+            headers: { "Content-Type": "application/x-www-form-urlencoded" }
+        });
+        const html = await response.text();
+        const error = html.match(/<b>Error: <\/b>([^<]+)/)?.[1] || html.match(/invalid or expired form token/i)?.[0];
+        if (error) throw new Error(error);
+        if (!response.ok) throw new Error(`Training request failed (HTTP ${response.status}).`);
+    }
+
     // Train all
     document.getElementById("btn-train-all").addEventListener("click", async () => {
         const selectedPets = pets.filter(p => !p.isTraining && document.querySelector(`input[name="${p.name}"]:checked`));
@@ -430,21 +457,20 @@
             const choice = document.querySelector(`input[name="${p.name}"]:checked`);
             if (!choice) continue;
             updateProgress(i, selectedPets.length, `Training ${p.name} in ${choice.value}...`);
-            const formData = new URLSearchParams({type:'start', course_type: choice.value, pet_name: p.name});
+            const courseType = choice.value;
 
             try {
-                const res = await fetch(processUrl, {method:'POST', body: formData, headers:{'Content-Type':'application/x-www-form-urlencoded'}});
-                const html = await res.text();
-                const errorMatch = html.match(/<b>Error: <\/b>([^<]+)/);
-                if (errorMatch) {
-                    const message = `${p.name}: ${errorMatch[1]}`;
-                    issues.push(message);
-                    log(`❌ ${message}`);
-                } else {
-                    log(`✅ ${p.name} training started`);
+                const formData = new URLSearchParams({type:'start', course_type: courseType, pet_name: p.name});
+                if (processUrl === '/island/process_fight_training.phtml') {
+                    const token = await getTrainingFormToken("courses", form =>
+                        form.elements.namedItem("course_type") && form.elements.namedItem("pet_name")
+                    );
+                    formData.set("ck", token);
                 }
+                await submitTrainingRequest(formData);
+                log(`✅ ${p.name} training started`);
             } catch(err){
-                const message = `${p.name}: network error`;
+                const message = `${p.name}: ${err.message}`;
                 issues.push(message);
                 log(`❌ ${message}`);
             }
@@ -452,7 +478,7 @@
             await new Promise(r=>setTimeout(r, randomDelay()));
         }
 
-        showFinalStatus("Training complete!", issues);
+        showFinalStatus(issues.length ? "Some training requests failed." : "Training complete!", issues);
         button.disabled = false;
     });
 
@@ -474,26 +500,22 @@
         for(let i=0;i<cancellablePets.length;i++){
             const petName = cancellablePets[i];
             updateProgress(i, cancellablePets.length, `Cancelling course for ${petName}...`);
-            try{
-                const res = await fetch(processUrl,{method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:`pet_name=${encodeURIComponent(petName)}&type=cancel`});
-                const html = await res.text();
-                const errorMatch = html.match(/<b>Error: <\/b>([^<]+)/);
-                if (errorMatch) {
-                    const message = `${petName}: ${errorMatch[1]}`;
-                    issues.push(message);
-                    log(`❌ Error cancelling ${message}`);
-                } else {
-                    log(`✅ Cancelled course for ${petName}`);
-                }
-            }catch(err){
-                const message = `${petName}: network error`;
+            try {
+                const token = await getTrainingFormToken("status", form =>
+                    form.querySelector("input[value='Cancel']") && form.elements.namedItem("pet_name")?.value === petName
+                );
+                const formData = new URLSearchParams({ pet_name: petName, type: "cancel", ck: token });
+                await submitTrainingRequest(formData);
+                log(`✅ Cancelled course for ${petName}`);
+            } catch (err) {
+                const message = `${petName}: ${err.message}`;
                 issues.push(message);
-                log(`❌ Error cancelling ${petName}`);
+                log(`❌ ${message}`);
             }
             await new Promise(r=>setTimeout(r, randomDelay()));
         }
 
-        showFinalStatus("Cancellation complete!", issues);
+        showFinalStatus(issues.length ? "Cancellation finished with errors." : "Cancellation complete!", issues);
         button.disabled=false;
     });
 
