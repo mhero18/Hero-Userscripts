@@ -22,17 +22,13 @@ Originally created by rawbeee, updates from Hero! THANK YOU, THIS IS LIFE SAVER.
 
 # [Neopets Search Helper vHero](Neopets%20-%20Search%20Helper%20vHero.user.js)
 
-Originally created by diceroll123, modified by itemDB, and updates from Hero!
+Based on [diceroll123's NeoSearchHelper v1.0.48](https://github.com/rneopets/NeoSearchHelper/commit/78537b0562bc87b4b514aa3b05d98d4eaeeee015), with updates from Hero. On modern pages, use **Search Helper** in the profile dropdown to show, hide, and reorder icons.
 
-- Added api call to itemDB to retrieve if Wearable
-- Added makeApiCall flag to turn on/off (set to true/false)
-- DTI icon added for Trading Post and Auctions using above logic
-- Added search helper icons underneath Gallery items
-- Removed regular Shop Wizard icon because I always use SSW
-- Added "sort_by=newest" to TP icon so it opens newest by default
-- Added helpers for new My Shop page
-- Added helpers for new Auctions page
-- Added user helpers (nm/tp/auctions) for Auction pages
+- Uses Super Shop Wizard for Premium and regular Shop Wizard as the non-Premium fallback.
+- Opens item searches on the Trading Post with newest results first.
+- Adds Neomail, Trading Post, and Auctions shortcuts for auction owners.
+- Includes item search icons on Gallery and My Shop pages.
+- Set `makeApiCall` to `true` to use [ItemDB](https://itemdb.com.br/) to find wearables on the Trading Post and Auctions and add Dress to Impress links. This is off by default. ItemDB requires a recent visit to its site to establish a session. Regular search icons are available either way.
 
 
 # [Better Quick Stock](Better%20Quick%20Stock.user.js)

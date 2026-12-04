@@ -402,7 +402,7 @@
         }
 
         applyCachedPrice(cell, itemName);
-        syncClosetSearchLinks(cell, itemName);
+        syncClosetAndDtiSearchLinks(cell, itemName);
     }
 
     function enhanceGridItem(gridItem) {
@@ -422,7 +422,7 @@
         }
 
         applyCachedPrice(gridItem, itemName);
-        syncClosetSearchLinks(gridItem, itemName);
+        syncClosetAndDtiSearchLinks(gridItem, itemName);
     }
 
     function addRemoveOneLink(actionCell) {
@@ -531,34 +531,39 @@
         return link;
     }
 
-    function syncClosetSearchLinks(container, itemName) {
+    function syncClosetAndDtiSearchLinks(container, itemName) {
         const helper = container.querySelector(`.${SEARCH_HELPER_CLASS}`);
         if (!helper) return;
 
         const img = container.querySelector('.sdb-item-img, .sdb-grid-item-image img');
         const item = getCachedSdbItemByIdentity(itemName, getItemFilename(img?.src));
-        const existingLinks = helper.querySelectorAll('[data-hero-closet-helper]');
-        if (!item?.canCloset) {
-            existingLinks.forEach(link => link.remove());
-            return;
-        }
-        if (existingLinks.length === 2) return;
-        existingLinks.forEach(link => link.remove());
-
+        const existingClosetLink = helper.querySelector('[data-hero-closet-helper]');
+        const existingDtiLink = helper.querySelector('[data-hero-dti-helper]');
         const encodedName = encodeURIComponent(itemName);
-        const closetLink = makeSearchLink(
-            'Closet',
-            `https://www.neopets.com/closet.phtml?obj_name=${encodedName}`,
-            'https://itemdb.com.br/_next/static/media/closet.1217_t~foln1b.svg'
-        );
-        const dtiLink = makeSearchLink(
-            'Dress to Impress',
-            `https://impress.openneo.net/items?q=${encodedName}`,
-            'https://images.neopets.com/items/clo_shoyru_dappermon.gif'
-        );
-        closetLink.dataset.heroClosetHelper = 'true';
-        dtiLink.dataset.heroClosetHelper = 'true';
-        helper.append(closetLink, dtiLink);
+
+        if (!item?.canCloset) {
+            existingClosetLink?.remove();
+        } else if (!existingClosetLink) {
+            const link = makeSearchLink(
+                'Closet',
+                `https://www.neopets.com/closet.phtml?obj_name=${encodedName}`,
+                'https://images.neopets.com/items/ffu_illusen_armoire.gif'
+            );
+            link.dataset.heroClosetHelper = 'true';
+            helper.insertBefore(link, existingDtiLink);
+        }
+
+        if (!item?.canCloset && !item?.canChamber) {
+            existingDtiLink?.remove();
+        } else if (!existingDtiLink) {
+            const link = makeSearchLink(
+                'Dress to Impress',
+                `https://impress.openneo.net/items?q=${encodedName}`,
+                'https://images.neopets.com/items/clo_shoyru_dappermon.gif'
+            );
+            link.dataset.heroDtiHelper = 'true';
+            helper.append(link);
+        }
     }
 
     function makeShopWizardLink(itemName) {
@@ -891,7 +896,8 @@
                 filename: item.obj_filename || '',
                 isNc: Boolean(item.is_nc),
                 typeName: item.type_name || '',
-                canCloset: Boolean(item.can_closet)
+                canCloset: Boolean(item.can_closet),
+                canChamber: item.can_chamber === true
             };
             sdbItemsByName.set(normalizeName(name), record);
             if (record.filename) sdbItemsByExactKey.set(`${normalizeName(name)}|${record.filename}`, record);
