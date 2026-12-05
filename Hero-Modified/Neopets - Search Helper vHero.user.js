@@ -14,7 +14,6 @@
 // @match        *://*.neopets.com/faerieland/hiddentower938.phtml*
 // @match        *://*.neopets.com/games/kadoatery/*
 // @match        *://*.neopets.com/generalstore.phtml*
-// @match        *://*.neopets.com/genie.phtml*
 // @match        *://*.neopets.com/halloween/esophagor*.phtml*
 // @match        *://*.neopets.com/halloween/garage.phtml*
 // @match        *://*.neopets.com/halloween/witchtower*.phtml*
@@ -46,7 +45,7 @@
 // (between Settings and Sign Out) to choose which search icons show and in what order.
 
 
-/* 
+/*
 THESE WERE REMOVED IN vHERO BECAUSE OF CONFLICTS WITH OTHER SCRIPTS. ADD BACK AS NEEDED.
 *://*.neopets.com/auctions.phtml*
 *://*.neopets.com/browseshop.phtml*
@@ -57,6 +56,7 @@ THESE WERE REMOVED IN vHERO BECAUSE OF CONFLICTS WITH OTHER SCRIPTS. ADD BACK AS
 *://*.neopets.com/quickstock.phtml*
 *://*.neopets.com/safetydeposit.phtml*
 *://*.neopets.com/winter/igloo.phtml*
+*://*.neopets.com/genie.phtml*
 */
 
 
