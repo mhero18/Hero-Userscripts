@@ -24,7 +24,7 @@ Originally created by rawbeee, updates from Hero! THANK YOU, THIS IS LIFE SAVER.
 
 Based on [diceroll123's NeoSearchHelper v1.0.48](https://github.com/rneopets/NeoSearchHelper/commit/78537b0562bc87b4b514aa3b05d98d4eaeeee015), with updates from Hero. On modern pages, use **Search Helper** in the profile dropdown to show, hide, and reorder icons.
 
-- Uses Super Shop Wizard for Premium and regular Shop Wizard as the non-Premium fallback.
+- Shows regular Shop Wizard on eligible items and adds Super Shop Wizard for Premium users.
 - Opens item searches on the Trading Post with newest results first.
 - Adds Neomail, Trading Post, and Auctions shortcuts for auction owners.
 - Includes item search icons on Gallery and My Shop pages.

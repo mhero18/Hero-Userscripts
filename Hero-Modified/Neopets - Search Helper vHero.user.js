@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         Neopets - Search Helper vHero
-// @version      1.0.48
+// @version      1.0.49
 // @description  Adds convenient search icons to many places. On modern Neopets pages, choose and reorder icons via Search Helper in the profile dropdown.
 // @author       diceroll123
 // @homepageURL  https://github.com/mhero18/Hero-Userscripts/blob/main/Hero-Modified/Neopets%20-%20Search%20Helper%20vHero.user.js
@@ -152,7 +152,7 @@ const linkmap = {
         img: "https://images.neopets.com/premium/shopwizard/ssw-icon.svg",
     },
     sw: {
-        name: "Shop Wizard (non-Premium)",
+        name: "Shop Wizard",
         url: "https://www.neopets.com/shops/wizard.phtml?string=%s",
         img: "https://images.neopets.com/themes/h5/basic/images/shopwizard-icon.png",
     },
@@ -322,9 +322,8 @@ function makelinks(item, extras) {
         if (!isFaerieQuestPage) {
             if (premium) {
                 links.ssw = sswurl;
-            } else {
-                links.sw = combiner(name, linkmap.sw.url, linkmap.sw.img);
             }
+            links.sw = combiner(name, linkmap.sw.url, linkmap.sw.img);
         }
 
         // TP
