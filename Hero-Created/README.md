@@ -2,6 +2,9 @@
 # Hero's Userscripts 
 Just some scripts I made to help make life easier on Neopets, hope you find some use too!  Always ensure that your use of userscripts complies with Neopets' rules. Happy to hear any suggestions or improvements for new or existing scripts! :)
 
+# [Neopets Customization Enhancements](Neopets%20Customization%20Enhancements.user.js)
+Adds a pet selection grid, a zone dropdown with optional inline bubbles, and a toggle to hide items worn by other pets.
+
 # [Neopets Soup Kitchen Donation Tracker](Neopets%20Soup%20Kitchen%20Donation%20Tracker.user.js)
 Autofills donation amount, tracks total amount donated, and total streak.
 
